@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PassAudit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="pa-root" lang="ar" dir="rtl">
+  <canvas class="pa-rain" id="rain" aria-hidden="true"></canvas>
+  <div class="pa-grid" aria-hidden="true"></div>
+  <div class="pa-glow pa-glow-a" aria-hidden="true"></div>
+  <div class="pa-glow pa-glow-b" aria-hidden="true"></div>
+  <main class="pa-wrap">
+    <header class="pa-hero">
+      <div class="pa-term" dir="ltr">
+        <span class="pa-dots"><i></i><i></i><i></i></span>
+        <span class="pa-term-title">~/passaudit</span>
+      </div>
+      <p class="pa-prompt" dir="ltr"><span class="pa-sym">$</span> passaudit check<span class="pa-cursor"></span></p>
+      <h1 class="pa-title"><span class="pa-neon" dir="ltr">PassAudit</span></h1>
+      <p class="pa-intro">نسخة المتصفح من PassAudit، بنفس منطق الفحص والتوليد بتاع كود Python، من غير ما تحمّل أي حاجة. كل حاجة بتحصل على جهازك، ومفيش باسورد بيسيب الصفحة.</p>
+    </header>
+
+    <div class="pa-error" id="error" role="alert" hidden>
+      <strong>حصلت مشكلة</strong>
+      <p id="error-text"></p>
+    </div>
+
+    <section class="pa-panel">
+      <h2 class="pa-h2"><span class="pa-tag" dir="ltr">01</span> افحص باسورد</h2>
+      <label class="pa-label" for="pa-password">الباسورد</label>
+      <input id="pa-password" class="pa-input" dir="ltr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب باسورد تجربها">
+      <div id="check-result"></div>
+      <p class="pa-note pa-hint" id="check-hint">النتيجة بتظهر هنا لحظة ما تكتب.</p>
+    </section>
+
+    <section class="pa-panel">
+      <h2 class="pa-h2"><span class="pa-tag" dir="ltr">02</span> ولّد passphrase</h2>
+      <div class="pa-slider">
+        <label class="pa-label" for="pa-words">عدد الكلمات: <bdi class="pa-count" id="words-count">5</bdi></label>
+        <input id="pa-words" class="pa-range" type="range" min="3" max="8" step="1" value="5">
+      </div>
+      <div class="pa-options">
+        <span class="pa-label pa-inline">الفاصل</span>
+        <button type="button" class="pa-btn pa-chip is-on" data-sep="-" aria-pressed="true" dir="ltr">-</button>
+        <button type="button" class="pa-btn pa-chip" data-sep="." aria-pressed="false" dir="ltr">.</button>
+        <button type="button" class="pa-btn pa-chip" data-sep="_" aria-pressed="false" dir="ltr">_</button>
+      </div>
+      <div class="pa-options">
+        <button type="button" class="pa-btn" id="cap" aria-pressed="false">تكبير أول حرف</button>
+        <button type="button" class="pa-btn is-on" id="digit" aria-pressed="true">إضافة رقم</button>
+      </div>
+      <div class="pa-options">
+        <button type="button" class="pa-btn pa-primary" id="generate">ولّد passphrase جديدة</button>
+      </div>
+      <div class="pa-result pa-good" id="gen-result" hidden>
+        <p class="pa-pass" dir="ltr"><span class="pa-sym">&gt;</span> <span id="gen-text"></span></p>
+        <p class="pa-note">الإنتروبيا: حوالي <bdi id="gen-entropy"></bdi> بت. التوليد بعشوائية آمنة تشفيريا.</p>
+        <div class="pa-copy"><button type="button" class="pa-btn" id="copy">انسخ الـpassphrase</button></div>
+      </div>
+    </section>
+
+    <aside class="pa-privacy">
+      <strong>خصوصيتك</strong>
+      <p>الفحص والتوليد بيحصلوا بالكامل على جهازك. الصفحة مش بتبعت اللي تكتبه لأي سيرفر.</p>
+    </aside>
+
+    <footer class="pa-foot">نفس نتائج أوامر <bdi>passaudit check</bdi> و<bdi>passaudit generate</bdi> في التيرمنال.</footer>
+  </main>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
