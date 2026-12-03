@@ -109,3 +109,12 @@ html{scroll-behavior:smooth}
  .site *,.site *::before{animation:none!important;transition:none!important}
  .site .cmd{width:auto}
 }
+
+.site .clinks{display:grid;gap:10px;width:100%}
+.site .clink{display:flex;flex-direction:column;gap:2px;padding:13px 18px;border-radius:10px;border:1.5px solid rgba(46,230,166,.45);background:rgba(46,230,166,.06);transition:transform .2s,border-color .2s,background .2s;min-height:48px;justify-content:center}
+.site .clink:hover{transform:translateY(-2px);border-color:var(--acc);background:rgba(46,230,166,.12)}
+.site .clink .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.site .clink .v{color:var(--acc);font-weight:600;overflow-wrap:anywhere}
+@container (min-width:900px){
+ .site .clinks{min-width:320px}
+}
