@@ -27,6 +27,11 @@ html{scroll-behavior:smooth}
  mask-image:radial-gradient(ellipse 135% 135% at 50% 50%,#000 70%,transparent 100%)}
 /* halo keeps letters crisp over the rain without dimming the field */
 .site .eyebrow,.site .lead,.site h2,.site .about p,.site .skillgroup h3,.site .foot{text-shadow:0 0 10px rgba(10,14,20,.92),0 0 3px rgba(10,14,20,.85)}
+/* desktop gets a heavier plate: more rain visible per pixel, so more cover needed */
+@container (min-width:641px){
+ .site .hero>div::before,.site .about::before,.site .skillgroup::before,.site .foot::before{background:rgba(10,14,20,.92)}
+ .site h2::after{background:rgba(10,14,20,.92)}
+}
 .site .bar{border-bottom:1px solid var(--line);background:rgba(10,14,20,.86);backdrop-filter:blur(8px)}
 .site .bar-in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .site .logo{font-weight:700;font-size:1.05rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.site .logo span{color:var(--acc)}
