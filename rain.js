@@ -11,10 +11,10 @@
   var GLYPHS = 'abcdefghijklmnopqrstuvwxyz0123456789·:~=+-()';
   var HEAD_COLOR = '185,255,225';
   var TRAIL_COLOR = '46,215,165';
-  var HEAD_ALPHA = 0.80;   /* desktop */
-  var TRAIL_ALPHA = 0.42;
-  var HEAD_ALPHA_MOBILE = 0.80;
-  var TRAIL_ALPHA_MOBILE = 0.45;
+  var HEAD_ALPHA = 0.68;   /* desktop */
+  var TRAIL_ALPHA = 0.36;
+  var HEAD_ALPHA_MOBILE = 0.68;
+  var TRAIL_ALPHA_MOBILE = 0.38;
   var headAlpha = HEAD_ALPHA, trailAlpha = TRAIL_ALPHA;
 
   var dpr = 1, W = 0, H = 0, fontSize = 15, colW = 18, rows = 0, cols = [];
